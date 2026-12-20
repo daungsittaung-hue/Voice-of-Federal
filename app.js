@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
 const categories = {politics:["နိုင်ငံရေး","Politics"],conflict:["စစ်ရေး","Conflict"],international:["နိုင်ငံတကာ","World"],economy:["စီးပွားရေး","Economy"],society:["လူမှုရေး","Society"],opinion:["ဆောင်းပါး","Opinion"]};
 let lang = localStorage.getItem("vof-lang") || "my";
-let supabase = null, currentUser = null, articles = [];
+let sbClient = null, currentUser = null, articles = [];
 const demo = [
   {
     id: "demo-1",
@@ -33,8 +33,7 @@ const demo = [
 function initBackend(){
  const c=window.VOF_CONFIG||{};
  if(window.supabase && c.SUPABASE_URL && !c.SUPABASE_URL.includes("YOUR-") && c.SUPABASE_ANON_KEY && !c.SUPABASE_ANON_KEY.includes("YOUR_")){
-  supabase=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
- }
+  sbClient=windsbClient=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
 }
 function textFor(a,my,en){return lang==="my"?(a[my]||a[en]||""):(a[en]||a[my]||"");}
 function dateLabel(d){return new Date(d).toLocaleDateString(lang==="my"?"my-MM":"en-GB",{year:"numeric",month:"short",day:"numeric"});}
@@ -43,7 +42,7 @@ function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt
 function image(a){return a.image_url?`<img src="${esc(a.image_url)}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div class="news-placeholder"></div>`;}
 function card(a){return `<a class="news-card" href="#story/${encodeURIComponent(a.id)}">${image(a)}<div class="news-card-copy"><span class="tag">${esc(catLabel(a.category))}</span><h3>${esc(textFor(a,"title_my","title_en"))}</h3><p>${esc((textFor(a,"body_my","body_en")||"").slice(0,125))}${(textFor(a,"body_my","body_en")||"").length>125?"…":""}</p><div class="meta"><span>${esc(a.author||"Voice of Federal")}</span><span>${dateLabel(a.created_at)}</span></div></div></a>`;}
 async function loadArticles(){
- if(supabase){const {data,error}=await supabase.from("articles").select("*").order("created_at",{ascending:false});if(!error&&data&&data.length){articles=data;return;}console.warn(error);}
+ if(sbClient){const {data,error}=await sbClient.from("articles").select("*").order("created_at",{ascending:false});if(!error&&data&&data.length){articles=data;return;}console.warn(error);}
  articles=demo;
 }
 function renderHome(){
@@ -76,20 +75,20 @@ $("#menuBtn").onclick=()=>$("#nav").classList.toggle("open");
 $("#searchToggle").onclick=()=>$("#searchPanel").classList.toggle("hidden");
 $("#searchBtn").onclick=()=>{const q=$("#searchInput").value.trim();if(q)location.hash="search/"+encodeURIComponent(q);};
 $("#searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#searchBtn").click();});
-function openAdmin(){$("#adminView").classList.remove("hidden");$("#pageHome").classList.add("hidden");$("#articlePage").classList.add("hidden");$("#categoryPage").classList.add("hidden");$("#searchPage").classList.add("hidden");if(supabase)supabase.auth.getSession().then(({data})=>setAdmin(data.session?.user||null));else $("#loginMsg").textContent="Supabase ချိတ်ဆက်ရန် config.js ကို အရင်ပြင်ဆင်ပါ။";}
+function openAdmin(){$("#adminView").classList.remove("hidden");$("#pageHome").classList.add("hidden");$("#articlePage").classList.add("hidden");$("#categoryPage").classList.add("hidden");$("#searchPage").classList.add("hidden");if(sbClient)supabase.auth.getSession().then(({data})=>setAdmin(data.session?.user||null));else $("#loginMsg").textContent="Supabase ချိတ်ဆက်ရန် config.js ကို အရင်ပြင်ဆင်ပါ။";}
 function closeAdmin(){$("#adminView").classList.add("hidden");}
 $("#closeAdmin").onclick=()=>location.hash="home";
 async function setAdmin(user){currentUser=user;$("#loginBox").classList.toggle("hidden",!!user);$("#dashboard").classList.toggle("hidden",!user);if(user){await loadArticles();renderAdminList();}}
-$("#loginForm").onsubmit=async e=>{e.preventDefault();if(!supabase){$("#loginMsg").textContent="Supabase config မပြင်ဆင်ရသေးပါ။";return;}const {data,error}=await supabase.auth.signInWithPassword({email:$("#adminEmail").value,password:$("#adminPassword").value});$("#loginMsg").textContent=error?error.message:"";if(data.user)setAdmin(data.user);};
-$("#logoutBtn").onclick=async()=>{await supabase.auth.signOut();setAdmin(null);};
+$("#loginForm").onsubmit=async e=>{e.preventDefault();if(!sbClient){$("#loginMsg").textContent="Supabase config မပြင်ဆင်ရသေးပါ။";return;}const {data,error}=await sbClient.auth.signInWithPassword({email:$("#adminEmail").value,password:$("#adminPassword").value});$("#loginMsg").textContent=error?error.message:"";if(data.user)setAdmin(data.user);};
+$("#logoutBtn").onclick=async()=>{await sbClient.auth.signOut();setAdmin(null);};
 function renderAdminList(){$("#adminArticles").innerHTML=articles.map(a=>`<div class="admin-item"><b>${esc(a.title_my)}</b><small>${dateLabel(a.created_at)} • ${esc(catLabel(a.category))}</small><div><button data-edit="${esc(a.id)}">ပြင်ဆင်ရန်</button><button class="del" data-delete="${esc(a.id)}">ဖျက်ရန်</button></div></div>`).join("")||"သတင်းမရှိသေးပါ။";
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editArticle(b.dataset.edit));document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteArticle(b.dataset.delete));}
 function resetEditor(){$("#articleForm").reset();$("#editId").value="";$("#formHeading").textContent="သတင်းအသစ်တင်ရန်";$("#author").value="Voice of Federal";}
 $("#resetForm").onclick=resetEditor;
 function editArticle(id){const a=articles.find(x=>String(x.id)===String(id));if(!a)return;$("#editId").value=a.id;$("#titleMy").value=a.title_my||"";$("#titleEn").value=a.title_en||"";$("#category").value=a.category||"politics";$("#author").value=a.author||"";$("#bodyMy").value=a.body_my||"";$("#bodyEn").value=a.body_en||"";$("#imageUrl").value=a.image_url||"";$("#sources").value=a.sources||"";$("#isBreaking").checked=!!a.is_breaking;$("#formHeading").textContent="သတင်းပြင်ဆင်ရန်";window.scrollTo(0,0);}
-async function deleteArticle(id){if(!confirm("ဤသတင်းကို ဖျက်မှာ သေချာပါသလား။"))return;const {error}=await supabase.from("articles").delete().eq("id",id);if(error){alert(error.message);return;}await loadArticles();renderAdminList();renderHome();}
-$("#articleForm").onsubmit=async e=>{e.preventDefault();if(!supabase||!currentUser)return;const id=$("#editId").value;const payload={title_my:$("#titleMy").value,title_en:$("#titleEn").value,category:$("#category").value,author:$("#author").value,body_my:$("#bodyMy").value,body_en:$("#bodyEn").value,image_url:$("#imageUrl").value||null,sources:$("#sources").value,is_breaking:$("#isBreaking").checked,updated_at:new Date().toISOString()};
- let result=id?await supabase.from("articles").update(payload).eq("id",id):await supabase.from("articles").insert({...payload,created_by:currentUser.id});
+async function deleteArticle(id){if(!confirm("ဤသတင်းကို ဖျက်မှာ သေချာပါသလား။"))return;const {error}=await sbClient.from("articles").delete().eq("id",id);if(error){alert(error.message);return;}await loadArticles();renderAdminList();renderHome();}
+$("#articleForm").onsubmit=async e=>{e.preventDefault();if(!sbClient||!currentUser)return;const id=$("#editId").value;const payload={title_my:$("#titleMy").value,title_en:$("#titleEn").value,category:$("#category").value,author:$("#author").value,body_my:$("#bodyMy").value,body_en:$("#bodyEn").value,image_url:$("#imageUrl").value||null,sources:$("#sources").value,is_breaking:$("#isBreaking").checked,updated_at:new Date().toISOString()};
+ let result=id?await sbClient.from("articles").update(payload).eq("id",id):await sbClient.from("articles").insert({...payload,created_by:currentUser.id});
  if(result.error){$("#saveMsg").textContent=result.error.message;return;}$("#saveMsg").textContent="သိမ်းဆည်းပြီးပါပြီ။";resetEditor();await loadArticles();renderAdminList();renderHome();};
 $("#today").textContent=new Date().toLocaleDateString("my-MM",{year:"numeric",month:"long",day:"numeric"});$("#year").textContent=new Date().getFullYear();
-(async()=>{initBackend();await loadArticles();setLanguage();route();window.addEventListener("hashchange",route);if(supabase)supabase.auth.onAuthStateChange((_event,session)=>{if(location.hash==="#admin")setAdmin(session?.user||null);});})();
+(async()=>{initBackend();await loadArticles();setLanguage();route();window.addEventListener("hashchange",route);if(sbClient)sbClient.auth.onAuthStateChange((_event,session)=>{if(location.hash==="#admin")setAdmin(session?.user||null);});})();
