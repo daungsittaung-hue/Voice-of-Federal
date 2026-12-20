@@ -30,11 +30,7 @@ const demo = [
     created_at: new Date(Date.now() - 3600000).toISOString()
   }
 ];
-
-
- {id:"demo-1",title_my:"Voice of Federal မှ ကြိုဆိုပါသည်",title_en:"Welcome to Voice of Federal",category:"politics",body_my:"ဤနေရာသည် Voice of Federal သတင်းဝက်ဘ်ဆိုက်၏ နမူနာသတင်းဖြစ်သည်။ Admin Dashboard မှတစ်ဆင့် မိမိ၏ သတင်းအကြောင်းအရာများကို ထည့်သွင်းနိုင်ပါသည်။\n\nအမှန်တကယ်သတင်းများကို ထည့်သွင်းရာတွင် သတင်းရင်းမြစ်၊ ထုတ်ပြန်သည့်ရက်စွဲနှင့် အချက်အလက်စိစစ်မှုများကို ဖော်ပြပေးပါ။",body_en:"This is a sample story. Add real reports from the Admin Dashboard and include sources and publication details.",author:"Voice of Federal",sources:"",image_url:"",is_breaking:true,created_at:new Date().toISOString()},
- {id:"demo-2",title_my:"သတင်းအချက်အလက်များကို စိစစ်ဖတ်ရှုပါ",title_en:"Verify information before sharing",category:"society",body_my:"သတင်းဖတ်ရှုသူများအနေဖြင့် သတင်းရင်းမြစ်များကို နှိုင်းယှဉ်စစ်ဆေးပြီး အတည်မပြုနိုင်သေးသော အချက်အလက်များကို မျှဝေခြင်းမှ ရှောင်ကြဉ်သင့်ပါသည်။",body_en:"Readers should compare sources and avoid sharing unverified information.",author:"Editorial Team",sources:"",image_url:"",is_breaking:false,created_at:new Date(Date.now()-3600000).toISOString()}
-];
+ ];
 function initBackend(){
  const c=window.VOF_CONFIG||{};
  if(window.supabase && c.SUPABASE_URL && !c.SUPABASE_URL.includes("YOUR-") && c.SUPABASE_ANON_KEY && !c.SUPABASE_ANON_KEY.includes("YOUR_")){
