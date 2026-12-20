@@ -29,11 +29,11 @@ const demo = [
     is_breaking: false,
     created_at: new Date(Date.now() - 3600000).toISOString()
   }
-];
 function initBackend(){
- const c=window.VOF_CONFIG||{};
- if(window.supabase && c.SUPABASE_URL && !c.SUPABASE_URL.includes("YOUR-") && c.SUPABASE_ANON_KEY && !c.SUPABASE_ANON_KEY.includes("YOUR_")){
-  sbClient=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
+  const c=window.VOF_CONFIG||{};
+  if(window.supabase && c.SUPABASE_URL && !c.SUPABASE_URL.includes("YOUR-") && c.SUPABASE_ANON_KEY && !c.SUPABASE_ANON_KEY.includes("YOUR_")){
+    sbClient=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
+  }
 }
   }
 function textFor(a,my,en){return lang==="my"?(a[my]||a[en]||""):(a[en]||a[my]||"");}
