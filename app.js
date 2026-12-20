@@ -30,7 +30,6 @@ const demo = [
     created_at: new Date(Date.now() - 3600000).toISOString()
   }
 ];
- ];
 function initBackend(){
  const c=window.VOF_CONFIG||{};
  if(window.supabase && c.SUPABASE_URL && !c.SUPABASE_URL.includes("YOUR-") && c.SUPABASE_ANON_KEY && !c.SUPABASE_ANON_KEY.includes("YOUR_")){
