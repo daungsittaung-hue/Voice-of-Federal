@@ -9,7 +9,7 @@ const demo = [
     title_en: "Welcome to Voice of Federal",
     category: "politics",
     body_my: "ဤနေရာသည် Voice of Federal သတင်းဝက်ဘ်ဆိုက်၏ နမူနာသတင်းဖြစ်သည်။",
-    body_en: "This is a sample story. Add real reports from the Admin Dashboard.",
+    body_en: "This is a sample story. Add real reports from the Admin Dashboard and include sources and publication details.",
     author: "Voice of Federal",
     sources: "",
     image_url: "",
