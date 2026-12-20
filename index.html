@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Voice of Federal — မြန်မာ့နောက်ဆုံးရသတင်းများနှင့် နိုင်ငံတကာသတင်းများ။">
+  <meta property="og:title" content="Voice of Federal">
+  <meta property="og:description" content="Independent News • မြန်မာ့အသံ၊ ပြည်သူ့အသံ">
+  <meta property="og:type" content="website">
+  <title>Voice of Federal | သတင်းဌာန</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="topline"><div class="wrap top-inner"><span id="today">သတင်းနှင့် အချက်အလက်</span><span>Independent News • ပြည်သူ့အသံ</span></div></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home"><img src="assets/logo.svg" alt="Voice of Federal logo"><span><b>VOICE OF FEDERAL</b><small>မြန်မာ့အသံ၊ ပြည်သူ့အသံ</small></span></a>
+      <div class="header-actions"><button id="langBtn" class="lang-btn">EN</button><button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button></div>
+    </div>
+    <nav class="nav" id="nav"><div class="wrap nav-inner">
+      <a href="#home" data-cat="all" data-my="ပင်မ" data-en="Home">ပင်မ</a>
+      <a href="#category/politics" data-my="နိုင်ငံရေး" data-en="Politics">နိုင်ငံရေး</a>
+      <a href="#category/conflict" data-my="စစ်ရေး" data-en="Conflict">စစ်ရေး</a>
+      <a href="#category/international" data-my="နိုင်ငံတကာ" data-en="World">နိုင်ငံတကာ</a>
+      <a href="#category/economy" data-my="စီးပွားရေး" data-en="Economy">စီးပွားရေး</a>
+      <a href="#category/society" data-my="လူမှုရေး" data-en="Society">လူမှုရေး</a>
+      <a href="#category/opinion" data-my="ဆောင်းပါး" data-en="Opinion">ဆောင်းပါး</a>
+      <button id="searchToggle" class="search-toggle" aria-label="Search">⌕</button>
+    </div></nav>
+  </header>
+  <main class="wrap">
+    <section id="searchPanel" class="search-panel hidden"><input id="searchInput" type="search" placeholder="သတင်းရှာဖွေရန်..."><button id="searchBtn">ရှာမယ်</button></section>
+    <div id="breaking" class="breaking hidden"><strong data-my="နောက်ဆုံးရ" data-en="BREAKING">နောက်ဆုံးရ</strong><span id="breakingText"></span></div>
+    <section id="pageHome">
+      <div class="section-heading"><div><span class="eyebrow">LATEST UPDATES</span><h1 data-my="နောက်ဆုံးရ သတင်းများ" data-en="Latest News">နောက်ဆုံးရ သတင်းများ</h1></div><span class="section-note" data-my="အချက်အလက်ကို စိစစ်ဖတ်ရှုပါ" data-en="Read with context">အချက်အလက်ကို စိစစ်ဖတ်ရှုပါ</span></div>
+      <div id="featured" class="featured"><div class="loading">သတင်းများ ရယူနေသည်...</div></div>
+      <div class="content-grid"><section><div class="section-heading compact"><h2 data-my="သတင်းအားလုံး" data-en="All Stories">သတင်းအားလုံး</h2><span id="resultCount"></span></div><div id="newsGrid" class="news-grid"></div></section>
+      <aside class="sidebar"><div class="side-card"><h3 data-my="သတင်းကဏ္ဍများ" data-en="Categories">သတင်းကဏ္ဍများ</h3><div class="category-list">
+        <a href="#category/politics">နိုင်ငံရေး <span>→</span></a><a href="#category/conflict">စစ်ရေး <span>→</span></a><a href="#category/international">နိုင်ငံတကာ <span>→</span></a><a href="#category/economy">စီးပွားရေး <span>→</span></a><a href="#category/society">လူမှုရေး <span>→</span></a>
+      </div></div><div class="side-card about"><h3>ABOUT VOICE OF FEDERAL</h3><p>လွတ်လပ်သော သတင်းတင်ဆက်မှု။ သတင်းအချက်အလက်များကို အရင်းအမြစ်များနှင့်တကွ စိစစ်ဖော်ပြရန် ရည်ရွယ်သည်။</p></div></aside></div>
+    </section>
+    <section id="articlePage" class="hidden"></section>
+    <section id="categoryPage" class="hidden"><div class="section-heading"><div><span class="eyebrow">NEWS CATEGORY</span><h1 id="categoryTitle"></h1></div></div><div id="categoryGrid" class="news-grid"></div></section>
+    <section id="searchPage" class="hidden"><div class="section-heading"><h1>ရှာဖွေမှုရလဒ်များ</h1></div><div id="searchGrid" class="news-grid"></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><div class="brand footer-brand"><img src="assets/logo.svg" alt=""><span><b>VOICE OF FEDERAL</b><small>မြန်မာ့အသံ၊ ပြည်သူ့အသံ</small></span></div><p>Independent News • © <span id="year"></span> Voice of Federal</p><div class="footer-links"><a href="#about">About</a><a href="#contact">Contact</a><a href="#admin">Admin</a></div></div></footer>
+
+  <section id="adminView" class="admin-view hidden">
+    <div class="admin-shell">
+      <div class="admin-head"><a class="brand" href="#home"><img src="assets/logo.svg"><span><b>VOICE OF FEDERAL</b><small>ADMIN PANEL</small></span></a><button id="closeAdmin" class="outline-btn">Website သို့ပြန်ရန်</button></div>
+      <div id="loginBox" class="login-box"><h1>Admin Login</h1><p>သတင်းတင်ရန် အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><label>Email<input id="adminEmail" type="email" required placeholder="admin@example.com"></label><label>Password<input id="adminPassword" type="password" required></label><button class="primary-btn">ဝင်မယ်</button></form><p id="loginMsg" class="message"></p><small>Admin account ကို Supabase Dashboard မှာ ကြိုတင်ဖန်တီးထားရပါမယ်။</small></div>
+      <div id="dashboard" class="dashboard hidden"><div class="dash-title"><div><span class="eyebrow">CONTENT MANAGEMENT</span><h1>သတင်းစီမံခန့်ခွဲမှု</h1></div><button id="logoutBtn" class="outline-btn">Logout</button></div>
+        <div class="dash-columns"><form id="articleForm" class="editor"><h2 id="formHeading">သတင်းအသစ်တင်ရန်</h2><input type="hidden" id="editId">
+          <label>သတင်းခေါင်းစဉ် (မြန်မာ)<input id="titleMy" required maxlength="180"></label>
+          <label>Headline (English)<input id="titleEn" maxlength="180"></label>
+          <div class="two"><label>ကဏ္ဍ<select id="category"><option value="politics">နိုင်ငံရေး</option><option value="conflict">စစ်ရေး</option><option value="international">နိုင်ငံတကာ</option><option value="economy">စီးပွားရေး</option><option value="society">လူမှုရေး</option><option value="opinion">ဆောင်းပါး</option></select></label><label>ရေးသားသူ<input id="author" value="Voice of Federal"></label></div>
+          <label>သတင်းအကြောင်းအရာ (မြန်မာ)<textarea id="bodyMy" rows="8" required></textarea></label>
+          <label>Story (English)<textarea id="bodyEn" rows="5"></textarea></label>
+          <label>ဓာတ်ပုံ URL <input id="imageUrl" type="url" placeholder="https://..."></label>
+          <label>အရင်းအမြစ် / Sources<input id="sources" placeholder="ဥပမာ - Reuters, BBC Burmese"></label>
+          <label class="check"><input id="isBreaking" type="checkbox"> နောက်ဆုံးရသတင်းအဖြစ် သတ်မှတ်မည်</label>
+          <div class="form-actions"><button class="primary-btn" type="submit">သိမ်းဆည်းမယ်</button><button class="outline-btn" type="button" id="resetForm">ရှင်းလင်းမယ်</button></div><p id="saveMsg" class="message"></p>
+        </form><div class="article-manager"><h2>တင်ထားသော သတင်းများ</h2><div id="adminArticles"></div></div></div>
+      </div>
+    </div>
+  </section>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
