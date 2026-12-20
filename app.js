@@ -28,6 +28,7 @@ const demo = [
     image_url: "",
     is_breaking: false,
     created_at: new Date(Date.now() - 3600000).toISOString()
+     }
   ];
 function initBackend(){
   const c = window.VOF_CONFIG || {};
