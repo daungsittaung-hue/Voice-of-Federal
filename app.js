@@ -43,7 +43,7 @@ function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt
 function image(a){return a.image_url?`<img src="${esc(a.image_url)}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<div class="news-placeholder"></div>`;}
 function card(a){return `<a class="news-card" href="#story/${encodeURIComponent(a.id)}">${image(a)}<div class="news-card-copy"><span class="tag">${esc(catLabel(a.category))}</span><h3>${esc(textFor(a,"title_my","title_en"))}</h3><p>${esc((textFor(a,"body_my","body_en")||"").slice(0,125))}${(textFor(a,"body_my","body_en")||"").length>125?"…":""}</p><div class="meta"><span>${esc(a.author||"Voice of Federal")}</span><span>${dateLabel(a.created_at)}</span></div></div></a>`;}
 async function loadArticles(){
- if(supabase){const {data,error}=await supabase.from("articles").select("*").order("created_at",{ascending:false});if(!error&&data){articles=data;return;}console.warn(error);}
+ if(supabase){const {data,error}=await supabase.from("articles").select("*").order("created_at",{ascending:false});if(!error&&data&&data.length){articles=data;return;}console.warn(error);}
  articles=demo;
 }
 function renderHome(){
