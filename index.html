@@ -9,7 +9,7 @@
   <meta property="og:description" content="Independent News • မြန်မာ့အသံ၊ ပြည်သူ့အသံ">
   <meta property="og:type" content="website">
   <title>Voice of Federal | သတင်းဌာန</title>
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/voice-of-federal-logo.png" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -17,7 +17,7 @@
   <div class="topline"><div class="wrap top-inner"><span id="today">သတင်းနှင့် အချက်အလက်</span><span>Independent News • ပြည်သူ့အသံ</span></div></div>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home"><img src="assets/logo.svg" alt="Voice of Federal logo"><span><b>VOICE OF FEDERAL</b><small>မြန်မာ့အသံ၊ ပြည်သူ့အသံ</small></span></a>
+      <a class="brand" href="#home"><img src="assets/voice-of-federal-logo.png" alt="Voice of Federal logo"><span><b>VOICE OF FEDERAL</b><small>မြန်မာ့အသံ၊ ပြည်သူ့အသံ</small></span></a>
       <div class="header-actions"><button id="langBtn" class="lang-btn">EN</button><button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button></div>
     </div>
     <nav class="nav" id="nav"><div class="wrap nav-inner">
@@ -46,11 +46,11 @@
     <section id="categoryPage" class="hidden"><div class="section-heading"><div><span class="eyebrow">NEWS CATEGORY</span><h1 id="categoryTitle"></h1></div></div><div id="categoryGrid" class="news-grid"></div></section>
     <section id="searchPage" class="hidden"><div class="section-heading"><h1>ရှာဖွေမှုရလဒ်များ</h1></div><div id="searchGrid" class="news-grid"></div></section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><div class="brand footer-brand"><img src="assets/logo.svg" alt=""><span><b>VOICE OF FEDERAL</b><small>မြန်မာ့အသံ၊ ပြည်သူ့အသံ</small></span></div><p>Independent News • © <span id="year"></span> Voice of Federal</p><div class="footer-links"><a href="#about">About</a><a href="#contact">Contact</a><a href="#admin">Admin</a></div></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><div class="brand footer-brand"><img src="assets/voice-of-federal-logo.png" alt=""><span><b>VOICE OF FEDERAL</b><small>မြန်မာ့အသံ၊ ပြည်သူ့အသံ</small></span></div><p>Independent News • © <span id="year"></span> Voice of Federal</p><div class="footer-links"><a href="#about">About</a><a href="#contact">Contact</a><a href="#admin">Admin</a></div></div></footer>
 
   <section id="adminView" class="admin-view hidden">
     <div class="admin-shell">
-      <div class="admin-head"><a class="brand" href="#home"><img src="assets/logo.svg"><span><b>VOICE OF FEDERAL</b><small>ADMIN PANEL</small></span></a><button id="closeAdmin" class="outline-btn">Website သို့ပြန်ရန်</button></div>
+      <div class="admin-head"><a class="brand" href="#home"><img src="assets/voice-of-federal-logo.png"><span><b>VOICE OF FEDERAL</b><small>ADMIN PANEL</small></span></a><button id="closeAdmin" class="outline-btn">Website သို့ပြန်ရန်</button></div>
       <div id="loginBox" class="login-box"><h1>Admin Login</h1><p>သတင်းတင်ရန် အကောင့်ဖြင့် ဝင်ရောက်ပါ။</p><form id="loginForm"><label>Email<input id="adminEmail" type="email" required placeholder="admin@example.com"></label><label>Password<input id="adminPassword" type="password" required></label><button class="primary-btn">ဝင်မယ်</button></form><p id="loginMsg" class="message"></p><small>Admin account ကို Supabase Dashboard မှာ ကြိုတင်ဖန်တီးထားရပါမယ်။</small></div>
       <div id="dashboard" class="dashboard hidden"><div class="dash-title"><div><span class="eyebrow">CONTENT MANAGEMENT</span><h1>သတင်းစီမံခန့်ခွဲမှု</h1></div><button id="logoutBtn" class="outline-btn">Logout</button></div>
         <div class="dash-columns"><form id="articleForm" class="editor"><h2 id="formHeading">သတင်းအသစ်တင်ရန်</h2><input type="hidden" id="editId">
